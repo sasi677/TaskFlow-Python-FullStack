@@ -1,103 +1,42 @@
-# TaskFlow — Full-Stack Task Management System
+# TaskFlow – Full-Stack Task Management System
 
-TaskFlow is a responsive task and project management web application built with **Python, Django, Django REST Framework, HTML, CSS and JavaScript**. Users can organise workspaces, manage project tasks, set priorities and deadlines, and monitor progress from a dashboard.
+TaskFlow is a full-stack task and project management web application developed using Python and Django. It helps users organize projects, manage tasks, track deadlines, set priorities, and monitor productivity through an interactive dashboard.
 
 ## Features
 
-- Secure Django session authentication and user-specific data access
-- Dashboard with total, completed, in-progress and to-do task metrics
-- Project CRUD: create, view and delete projects
-- Task CRUD: create, edit, delete and update task status
-- Task priority, status and due-date tracking
-- Search tasks by title, description or project; filter by status
-- Responsive interface for desktop and mobile
-- REST API endpoints for projects and tasks, protected by session authentication
-- Django admin interface
+- User registration, login, and authentication
+- Personalized dashboard with task statistics
+- Create, view, and manage projects
+- Create, edit, and delete tasks
+- Task priority and status management
+- Due-date tracking
+- Search tasks by title, description, or project
+- Filter tasks by status
+- Responsive user interface for desktop and mobile
+- REST API using Django REST Framework
+- Django administration panel
 
-## Tech stack
+## Technology Stack
 
-- Backend: Python 3.11+, Django 5.x
-- API: Django REST Framework
-- Frontend: Django Templates, HTML5, CSS3, JavaScript
-- Database: SQLite for local development; PostgreSQL supported through `DATABASE_URL`
-- Deployment: Render + Gunicorn + WhiteNoise
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Backend Framework | Django |
+| REST API | Django REST Framework |
+| Frontend | HTML5, CSS3, JavaScript |
+| Database | SQLite / PostgreSQL |
+| Deployment | Render |
+| Version Control | Git and GitHub |
 
-## Run locally
-
-1. Clone the repository and enter the folder:
-
-   ```bash
-   git clone https://github.com/YOUR_USERNAME/taskflow.git
-   cd taskflow
-   ```
-
-2. Create and activate a virtual environment:
-
-   **Windows PowerShell**
-   ```powershell
-   py -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   ```
-
-   **macOS/Linux**
-   ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate
-   ```
-
-3. Install dependencies and prepare the database:
-
-   ```bash
-   pip install -r requirements.txt
-   python manage.py migrate
-   python manage.py createsuperuser
-   ```
-
-4. Start the development server:
-
-   ```bash
-   python manage.py runserver
-   ```
-
-5. Open `http://127.0.0.1:8000/` and sign in with the superuser account.
-
-## API endpoints
-
-All API endpoints require an authenticated session.
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET, POST | `/api/projects/` | List or create your projects |
-| GET, PUT, PATCH, DELETE | `/api/projects/{id}/` | Retrieve, update or delete a project |
-| GET, POST | `/api/tasks/` | List or create tasks |
-| GET, PUT, PATCH, DELETE | `/api/tasks/{id}/` | Retrieve, update or delete a task |
-
-The browsable API is available at `/api/` after login.
-
-## Deploy on Render
-
-1. Push this repository to GitHub.
-2. Create a new **Web Service** on Render and connect the repository.
-3. Set the build command to `./build.sh`.
-4. Set the start command to `gunicorn taskflow.wsgi:application`.
-5. Add environment variables:
-   - `SECRET_KEY`: a long, unique random secret
-   - `DEBUG`: `False`
-   - `ALLOWED_HOSTS`: your Render hostname, e.g. `taskflow.onrender.com`
-   - `DATABASE_URL`: the internal connection URL of your Render PostgreSQL database (recommended for persistent production data)
-6. Deploy. The build script collects static files and applies migrations.
-
-**Important:** Do not deploy with the development `SECRET_KEY`. Use a persistent PostgreSQL database for production; local SQLite files may not persist on ephemeral hosting.
-
-## Project structure
+## Project Structure
 
 ```text
-taskflow/
+TaskFlow-Python-FullStack/
+│
 ├── core/
 │   ├── migrations/
-│   ├── static/core/css/style.css
-│   ├── static/core/js/app.js
-│   ├── templates/core/
+│   ├── static/
+│   ├── templates/
 │   ├── admin.py
 │   ├── api.py
 │   ├── forms.py
@@ -105,28 +44,110 @@ taskflow/
 │   ├── serializers.py
 │   ├── urls.py
 │   └── views.py
+│
 ├── taskflow/
 │   ├── settings.py
 │   ├── urls.py
 │   └── wsgi.py
-├── .gitignore
-├── build.sh
+│
 ├── manage.py
-└── requirements.txt
+├── requirements.txt
+├── build.sh
+├── .gitignore
+└── README.md
 ```
 
-## Skills demonstrated
+## Installation and Setup
 
-Python OOP and Django architecture, relational data modelling, authentication and authorisation, CRUD operations, REST API design, ORM queries, form validation, responsive UI development, Git/GitHub workflow, environment-based configuration and cloud deployment.
+### 1. Clone the repository
 
-## Future improvements
+```bash
+git clone https://github.com/sasi677/TaskFlow-Python-FullStack.git
+cd TaskFlow-Python-FullStack
+```
+
+### 2. Create a virtual environment
+
+**Windows:**
+```powershell
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+```
+
+**Linux / macOS:**
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Apply database migrations
+
+```bash
+python manage.py migrate
+```
+
+### 5. Create an administrator account
+
+```bash
+python manage.py createsuperuser
+```
+
+### 6. Run the development server
+
+```bash
+python manage.py runserver
+```
+
+Open your browser:
+
+- Application: http://127.0.0.1:8000/
+- Admin panel: http://127.0.0.1:8000/admin/
+
+## REST API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET, POST | `/api/projects/` | List and create projects |
+| GET, PUT, PATCH, DELETE | `/api/projects/{id}/` | Manage individual projects |
+| GET, POST | `/api/tasks/` | List and create tasks |
+| GET, PUT, PATCH, DELETE | `/api/tasks/{id}/` | Manage individual tasks |
+
+API access requires an authenticated session.
+
+## Deployment
+
+The project is configured for deployment using Render, Gunicorn, and WhiteNoise.
+
+Production configuration includes environment-based settings and PostgreSQL support through `DATABASE_URL`.
+
+## Skills Demonstrated
+
+- Python programming
+- Django web development
+- Django ORM and database management
+- User authentication and authorization
+- REST API development
+- CRUD operations
+- Frontend development
+- Git and GitHub
+- Application deployment
+
+## Future Enhancements
 
 - Team collaboration and task assignment
-- Email reminders for upcoming deadlines
+- Email notifications and deadline reminders
 - Drag-and-drop Kanban board
-- Automated tests and CI with GitHub Actions
-- JWT authentication for a separate frontend client
+- Automated testing
+- GitHub Actions CI/CD integration
 
 ---
 
-Built as a portfolio project to demonstrate end-to-end Python full-stack development.
+**Developer:** Sowmya Katikam
+
+**GitHub Repository:** https://github.com/sasi677/TaskFlow-Python-FullStack
